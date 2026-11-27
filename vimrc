@@ -1,85 +1,71 @@
 " VIM Configuration - Fabien
 
 " -- Tags
-" Thème - Clavier - Aliases - Affichage - Recherche - Beep - Comportement - Syntastic Pymode
+" Défauts - Thème - Clavier - Aliases - Affichage - Recherche - Beep - Comportement
+
+" -- Défauts
+" Charge les réglages de confort de Vim (sinon ignorés dès qu'un ~/.vimrc existe)
+unlet! skip_defaults_vim
+source $VIMRUNTIME/defaults.vim
+
 
 " -- Thème
-execute pathogen#infect()
-call pathogen#helptags()
-let g:solarized_termcolors=256
+" Plugins chargés automatiquement depuis ~/.vim/pack/*/start/ (plus besoin de pathogen)
 syntax enable
-set background=dark
-colorscheme solarized
-" Utilise la version sombre du thème
+set termguicolors         " Couleurs 24 bits (truecolor)
+set background=dark       " Utilise la version sombre du thème
+colorscheme solarized8
 
 
 " -- Clavier
-:imap ,, <Esc>
+inoremap ,, <Esc>
 " Effacer le surlignage des recherches
-nmap ,q :nohlsearch<CR>   
+nnoremap ,q :nohlsearch<CR>
 
 
 " -- Aliases
-command Sc SyntasticCheck
-command Si SyntasticInfo
-command Nt NERDTree
+" command! Nt NERDTree     " À réactiver si tu installes NERDTree
+command! Nt Lexplore      " Explorateur intégré en panneau latéral
 
 
 " -- Affichage
-set title                 " Met a jour le titre de votre fenetre ou de votre terminal
-set number                " Affiche le numero des lignes
+set title                 " Met à jour le titre de la fenêtre ou du terminal
+set number                " Affiche le numéro des lignes
 set wrap                  " Affiche les lignes trop longues sur plusieurs lignes
-set scrolloff=2           " Affiche un minimum de 2 lignes autour du curseur (pour le scroll)
+set scrolloff=2           " Garde au moins 2 lignes autour du curseur
 set laststatus=2          " Affiche la status line même sans split
-set statusline=%f         " Affiche le nom du fichier ouvert
-set statusline=%t       "tail of the filename
-set statusline+=[%{strlen(&fenc)?&fenc:'none'}, "file encoding
-set statusline+=%{&ff}] "file format
-set statusline+=%h      "help file flag
-set statusline+=%m      "modified flag
-set statusline+=%r      "read only flag
-set statusline+=%y      "filetype
-set statusline+=%=      "left/right separator
-set statusline+=%c,     "cursor column
-set statusline+=%l/%L   "cursor line/total lines
-set statusline+=\ %P    "percent through file
+set statusline=%t         " Nom du fichier (sans le chemin)
+set statusline+=[%{strlen(&fenc)?&fenc:'none'}, " Encodage
+set statusline+=%{&ff}]   " Format de fichier
+set statusline+=%h        " Fichier d'aide
+set statusline+=%m        " Modifié
+set statusline+=%r        " Lecture seule
+set statusline+=%y        " Type de fichier
+set statusline+=%=        " Séparateur gauche/droite
+set statusline+=%c,       " Colonne du curseur
+set statusline+=%l/%L     " Ligne / total
+set statusline+=\ %P      " Pourcentage dans le fichier
 
 
 " -- Recherche
 set ignorecase            " Ignore la casse lors d'une recherche
-set smartcase             " Si une recherche contient une majuscule,
-                          " ré-active la sensibilite à la casse
-set incsearch             " Surligne les résultats de recherche pendant la
-                          " saisie
-set hlsearch              " Surligne les resultats de recherche
+set smartcase             " Si la recherche contient une majuscule,
+                          " réactive la sensibilité à la casse
+set incsearch             " Surligne les résultats pendant la saisie
+set hlsearch              " Garde les résultats surlignés
 
 
 " -- Beep
-set visualbell            " Empeche Vim de beeper
+set visualbell            " Empêche Vim de biper
 
 
 " -- Comportement
-" Active le comportement 'habituel' de la touche retour en arriere
+" Comportement « habituel » de la touche retour arrière
 set backspace=indent,eol,start
-" Cache les fichiers lors de l'ouverture d'autres fichiers
+" Cache les fichiers au lieu d'obliger à enregistrer avant d'en ouvrir d'autres
 set hidden
-" Active la coloration syntaxique
-syntax enable
-" Active les comportements specifiques aux types de fichiers comme
-" la syntaxe et l'indentation
+" Comportements spécifiques aux types de fichiers (syntaxe, indentation)
 filetype plugin indent on
 
-
-" -- Syntastic
-" set statusline+=%#warningmsg#
-" set statusline+=%{SyntasticStatuslineFlag()}
-" set statusline+=%*
-
-let g:syntastic_always_populate_loc_list = 1
-let g:syntastic_auto_loc_list = 1
-let g:syntastic_check_on_open = 1
-let g:syntastic_check_on_wq = 0
-
-
-" Pymode
-" let g:pymode_python = 'python3'
+" -- ALE
+let g:ale_linters = {'python': ['ruff']}
